@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Shareef Bhai • Legendary Biryani & Mughlai Cuisine</title>
+  <meta name="description" content="Shareef Bhai - Legendary Biryani & Mughlai Cuisine. Crafted on slow dum since 1956 in Hampankatta, Mangalore. Digital Menu.">
+  <meta name="theme-color" content="#0C0A09">
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ROYAL MUGHLAI DIGITAL MENU THEME
+       ========================================================================== */
+    :root {
+      --bg-main: #0B0A09;
+      --bg-surface: #14110E;
+      --bg-card: #1A1613;
+      --bg-card-hover: #241F1A;
+      --border-gold: rgba(229, 169, 60, 0.28);
+      --border-gold-subtle: rgba(229, 169, 60, 0.15);
+      --border-dark: rgba(255, 255, 255, 0.08);
+
+      --gold-primary: #E5A93C;
+      --gold-light: #F6D07E;
+      --gold-deep: #B8821F;
+      --gold-glow: rgba(229, 169, 60, 0.28);
+      --gold-grad: linear-gradient(135deg, #F5D38A 0%, #E5A93C 52%, #B8821F 100%);
+      --gold-grad-btn: linear-gradient(180deg, #F6D58E 0%, #E5A93C 60%, #C48E25 100%);
+
+      --text-ivory: #FAF6EF;
+      --text-gold: #E5A93C;
+      --text-muted: #A39686;
+      --text-dim: #706659;
+
+      --color-veg: #10B981;
+      --color-nonveg: #EF4444;
+
+      --font-serif: 'Cinzel', serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-accent: 'Cormorant Garamond', Georgia, serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #050403;
+      color: var(--text-ivory);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* Outer Wrapper for responsive presentation */
+    .app-viewport {
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      max-height: 940px;
+      background-color: var(--bg-main);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(229, 169, 60, 0.2);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        align-items: stretch;
+      }
+      .app-viewport {
+        max-width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Screen Container */
+    .screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-main);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(30px);
+      transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      z-index: 1;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      z-index: 10;
+    }
+
+    .screen.prev {
+      transform: translateX(-30px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .screen::-webkit-scrollbar {
+      width: 4px;
+    }
+    .screen::-webkit-scrollbar-thumb {
+      background: rgba(229, 169, 60, 0.25);
+      border-radius: 4px;
+    }
+
+    /* Top Status Bar Simulator */
+    .status-bar {
+      height: 44px;
+      min-height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-ivory);
+      z-index: 50;
+      user-select: none;
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-icons svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* Global App Header */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px 12px 18px;
+      z-index: 40;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 10, 9, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .btn-header-round {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-ivory);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-header-round:active {
+      background: rgba(229, 169, 60, 0.15);
+      border-color: var(--gold-primary);
+    }
+    .header-center-info {
+      text-align: center;
+    }
+    .header-brand-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .header-brand-subtitle {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       SCREEN 1: HERO / ROYAL INTRO
+       ========================================================================== */
+    #screen-hero {
+      background: radial-gradient(circle at 50% 36%, #211910 0%, #0E0C0A 55%, #0B0A09 100%);
+      padding: 14px 18px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      overflow: hidden; /* Prevent scrolling on hero */
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .hero-top-bar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .location-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 25, 20, 0.85);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #DDD4C7;
+      letter-spacing: 0.03em;
+    }
+    .location-tag-pill .icon-loc {
+      color: var(--gold-primary);
+      font-size: 11.5px;
+    }
+
+    .brand-hero-group {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sb-monogram-img {
+      width: 48px;
+      height: 40px;
+      object-fit: contain;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 2px 10px rgba(229, 169, 60, 0.55));
+    }
+    .brand-hero-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--text-ivory);
+      text-transform: uppercase;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+    .brand-hero-tagline {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* Circular Card Medallion */
+    .hero-centerpiece-wrap {
+      position: relative;
+      width: min(54vw, 210px);
+      height: min(54vw, 210px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2px auto;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .halo-glow-bg {
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 169, 60, 0.4) 0%, rgba(229, 169, 60, 0.12) 55%, transparent 75%);
+      filter: blur(16px);
+      animation: pulseGlow 4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes pulseGlow {
+      0% { transform: scale(0.94); opacity: 0.7; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .hero-circle-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(229, 169, 60, 0.55);
+      box-shadow: 0 0 25px rgba(229, 169, 60, 0.35), 0 8px 25px rgba(0, 0, 0, 0.9);
+      background: #0E0C0A;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .hero-centerpiece-wrap:hover .hero-circle-card,
+    .hero-centerpiece-wrap:active .hero-circle-card {
+      transform: scale(1.03);
+      border-color: var(--gold-light);
+    }
+
+    .hero-biryani-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero-story-group {
+      margin: 2px 0;
+      flex-shrink: 0;
+    }
+    .hero-story-heading {
+      font-family: var(--font-accent);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-ivory);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+    .hero-story-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-quick-categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      width: 100%;
+      margin: 4px 0 8px 0;
+      flex-shrink: 0;
+    }
+    .quick-cat-btn {
+      background: rgba(26, 22, 18, 0.88);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      border-radius: 12px;
+      padding: 7px 4px 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .quick-cat-btn:active {
+      background: rgba(229, 169, 60, 0.22);
+      border-color: var(--gold-primary);
+      transform: scale(0.96);
+    }
+    .quick-cat-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(229, 169, 60, 0.45);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      display: block;
+    }
+    .quick-cat-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #D6CBC0;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .hero-cta-container {
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .btn-hero-explore {
+      width: 100%;
+      height: 48px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-grad-btn);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #0E0C09;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(229, 169, 60, 0.35);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #0E0C09;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(229, 169, 60, 0.35);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-hero-explore::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: rotate(25deg);
+      animation: sheen 3.5s infinite;
+    }
+    @keyframes sheen {
+      0% { left: -60%; }
+      30%, 100% { left: 140%; }
+    }
+    .btn-hero-explore:active {
+      transform: scale(0.98);
+    }
+
+    .hero-tap-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       SCREEN 2: SELECT CATEGORY SCREEN
+       ========================================================================== */
+    #screen-categories {
+      padding-bottom: 30px;
+    }
+
+    .search-box-wrap {
+      padding: 12px 18px 6px 18px;
+    }
+    .search-bar-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-bar-inner:focus-within {
+      border-color: var(--gold-primary);
+      background: rgba(25, 21, 16, 0.85);
+    }
+    .search-bar-inner svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 2.2;
+    }
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-ivory);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+    }
+    .search-input::placeholder {
+      color: #6C6256;
+      font-weight: 500;
+    }
+    .search-clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      font-size: 16px;
+    }
+
+    /* Chef's Royal Specials Banner */
+    .specials-banner-wrap {
+      padding: 10px 18px 12px 18px;
+    }
+    .specials-banner-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 169, 60, 0.32);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      height: 125px;
+    }
+    .specials-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .specials-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(11, 10, 9, 0.95) 0%, rgba(11, 10, 9, 0.45) 50%, rgba(11, 10, 9, 0.15) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px 14px;
+    }
+    .specials-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+    .specials-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-ivory);
+      margin-top: 2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .section-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px 12px 18px;
+    }
+    .section-title-text {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-ivory);
+      text-transform: uppercase;
+    }
+    .section-badge-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-primary);
+      background: rgba(229, 169, 60, 0.1);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+    }
+
+    /* 2-Column Category Grid - Strictly Equal Heights */
+    .category-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 0 18px;
+    }
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      position: relative;
+      box-sizing: border-box;
+    }
+    .category-card:hover, .category-card:active {
+      transform: translateY(-2px);
+      border-color: var(--gold-primary);
+      background: var(--bg-card-hover);
+    }
+    .cat-thumb-box {
+      width: 100%;
+      height: 74px;
+      position: relative;
+      overflow: hidden;
+      background: #110E0B;
+    }
+    .cat-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .category-card:hover .cat-thumb-img {
+      transform: scale(1.05);
+    }
+    .cat-item-count-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(14, 12, 10, 0.85);
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      backdrop-filter: blur(4px);
+      border-radius: var(--radius-pill);
+      padding: 2px 7px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+    }
+    .cat-info-box {
+      padding: 8px 10px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cat-title {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-ivory);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-subdesc {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Royal Footer (like Shake Factory) */
+    .royal-menu-footer {
+      margin-top: 24px;
+      padding: 20px 18px 26px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-top: 1px solid var(--border-dark);
+      background: rgba(15, 12, 10, 0.4);
+    }
+    .footer-crest {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 8px;
+      opacity: 0.85;
+    }
+    .footer-brand-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+    }
+    .footer-tagline {
+      font-family: var(--font-accent);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .footer-badge-pill {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(229, 169, 60, 0.08);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       SCREEN 3: CATEGORY DISHES & ITEMS SCREEN
+       ========================================================================== */
+    #screen-items {
+      padding-bottom: 30px;
+    }
+
+    .items-nav-sticky-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(11, 10, 9, 0.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(229, 169, 60, 0.18);
+    }
+    .items-nav-sticky-wrap .app-header {
+      position: static;
+      border-bottom: none;
+      background: transparent;
+      padding-bottom: 4px;
+    }
+
+    .cat-tabs-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 4px 16px 10px 16px;
+      display: flex;
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+      background: transparent;
+    }
+    .cat-tabs-scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #B5A898;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .cat-chip.active {
+      background: var(--gold-grad-btn);
+      color: #0E0C09;
+      border-color: var(--gold-light);
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(229, 169, 60, 0.35);
+    }
+
+    .items-subhead-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 8px 18px;
+    }
+    .items-group-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      letter-spacing: 0.06em;
+    }
+    .items-count-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark);
+    }
+
+    .items-list-container {
+      padding: 4px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Item Card: Clean Digital Menu (No Cart Button) */
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(229, 169, 60, 0.16);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .item-card:hover {
+      border-color: rgba(229, 169, 60, 0.4);
+      background: var(--bg-card-hover);
+    }
+    .item-card:active {
+      transform: scale(0.99);
+    }
+
+    .item-thumb-wrap {
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      background: #110E0B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .item-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-details-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .item-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .item-title {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-ivory);
+      line-height: 1.25;
+    }
+
+    .diet-icon {
+      width: 15px;
+      height: 15px;
+      min-width: 15px;
+      border: 1.5px solid;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .diet-icon.veg {
+      border-color: var(--color-veg);
+    }
+    .diet-icon.veg::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-veg);
+    }
+    .diet-icon.nonveg {
+      border-color: var(--color-nonveg);
+    }
+    .diet-icon.nonveg::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-nonveg);
+    }
+
+    .item-description {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .rating-star {
+      color: #F59E0B;
+    }
+    .rating-val {
+      color: var(--gold-light);
+    }
+    .badge-bestseller {
+      color: var(--gold-primary);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Price & Tap Indicator Row */
+    .item-price-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .item-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      letter-spacing: 0.02em;
+    }
+    .tap-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-dark);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .tap-hint-pill svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+    }
+
+    /* ==========================================================================
+       ITEM DETAIL MODAL (2 Photos + Recipe Notes & Specs)
+       ========================================================================== */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 88%;
+      background: #14110E;
+      border-top: 1.5px solid var(--border-gold);
+      border-radius: 28px 28px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.9);
+      padding-bottom: 24px;
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .modal-header-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px 8px 20px;
+      position: sticky;
+      top: 0;
+      background: #14110E;
+      z-index: 10;
+    }
+    .modal-drag-pill {
+      width: 36px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      color: var(--text-ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .modal-image-showcase {
+      padding: 0 20px;
+    }
+    .modal-hero-photo-wrap {
+      width: 100%;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    .modal-hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-photo-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .modal-photo-tab-btn {
+      flex: 1;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+    }
+    .modal-photo-tab-btn.active {
+      background: rgba(229, 169, 60, 0.2);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+    }
+
+    .modal-content-body {
+      padding: 16px 20px;
+    }
+    .modal-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-item-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-ivory);
+      line-height: 1.2;
+    }
+    .modal-item-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-primary);
+    }
+
+    .modal-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11.5px;
+    }
+    .spec-pill {
+      background: rgba(229, 169, 60, 0.08);
+      border: 1px solid var(--border-gold-subtle);
+      color: var(--gold-light);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .modal-full-desc {
+      font-size: 12.5px;
+      color: #DDD4C7;
+      line-height: 1.5;
+      margin-top: 14px;
+    }
+
+    .modal-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .spec-item-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .spec-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .spec-val {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-ivory);
+    }
+
+    .modal-footer-actions {
+      padding: 14px 20px 0 20px;
+      display: flex;
+      align-items: center;
+    }
+    .btn-modal-close {
+      width: 100%;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-ivory);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-modal-close:hover {
+      background: rgba(229, 169, 60, 0.15);
+      border-color: var(--gold-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Viewport -->
+  <div class="app-viewport" id="appViewport">
+
+    <!-- ======================================================================
+         SCREEN 1: ROYAL INTRO / HERO SCREEN
+         ====================================================================== -->
+    <div class="screen active" id="screen-hero">
+      
+      <!-- Royal Monogram & Brand Heading (Location badge removed as requested) -->
+      <div class="hero-top-bar">
+        <div class="brand-hero-group">
+          <img src="assets/sb_monogram_clean.webp" alt="Shareef Bhai Monogram" class="sb-monogram-img">
+          <h1 class="brand-hero-title">SHAREEF BHAI</h1>
+          <div class="brand-hero-tagline">LEGENDARY BIRYANI &amp; MUGHLAI CUISINE</div>
+        </div>
+      </div>
+
+      <!-- Centerpiece Royal Biryani in Circle Card -->
+      <div class="hero-centerpiece-wrap" onclick="navigateTo('screen-categories')">
+        <div class="halo-glow-bg"></div>
+        <div class="hero-circle-card">
+          <img src="assets/hero_biryani_close.webp" alt="Royal Dum Biryani" class="hero-biryani-img" onerror="this.src='assets/cat_biryani.webp'">
+        </div>
+      </div>
+
+      <!-- Story Narrative -->
+      <div class="hero-story-group">
+        <h2 class="hero-story-heading">Crafted on Slow Dum, Since 1956</h2>
+        <p class="hero-story-sub">Mangalore's Most Celebrated Mughlai Feast</p>
+      </div>
+
+      <!-- 4 Quick Category Pills with Real Food Images -->
+      <div class="hero-quick-categories">
+        <div class="quick-cat-btn" onclick="openCategoryFromHero('Dum Biryani')">
+          <img src="assets/cat_biryani.webp" alt="Dum Biryani" class="quick-cat-thumb">
+          <span class="quick-cat-label">Dum Biryani</span>
+        </div>
+        <div class="quick-cat-btn" onclick="openCategoryFromHero('Tandoor & Kebabs')">
+          <img src="assets/cat_kebabs.webp" alt="Kebabs" class="quick-cat-thumb">
+          <span class="quick-cat-label">Kebabs</span>
+        </div>
+        <div class="quick-cat-btn" onclick="openCategoryFromHero('Rich Mughlai Gravies')">
+          <img src="assets/cat_gravies.webp" alt="Rich Gravies" class="quick-cat-thumb">
+          <span class="quick-cat-label">Rich Gravies</span>
+        </div>
+        <div class="quick-cat-btn" onclick="openCategoryFromHero('Desserts & Sweets')">
+          <img src="assets/cat_desserts.webp" alt="Desserts" class="quick-cat-thumb">
+          <span class="quick-cat-label">Desserts</span>
+        </div>
+      </div>
+
+      <!-- Primary CTA Button (Guaranteed in-viewport, no scrolling) -->
+      <div class="hero-cta-container">
+        <button class="btn-hero-explore" onclick="navigateTo('screen-categories')">
+          <span>EXPLORE ROYAL MENU</span>
+          <span>→</span>
+        </button>
+        <div class="hero-tap-hint">✦ Tap anywhere to explore menu &amp; prices ✦</div>
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================================
+         SCREEN 2: SELECT CATEGORY SCREEN (Digital Menu)
+         ====================================================================== -->
+    <div class="screen" id="screen-categories">
+      
+      <!-- Header -->
+      <header class="app-header">
+        <button class="btn-header-round" onclick="navigateTo('screen-hero')" title="Back">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="header-center-info">
+          <div class="header-brand-title">SHAREEF BHAI</div>
+          <div class="header-brand-subtitle">ESTD. 1956 • MANGALORE</div>
+        </div>
+        <button class="btn-header-round" onclick="focusSearchInput()" title="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+      </header>
+
+      <!-- Search Bar -->
+      <div class="search-box-wrap">
+        <div class="search-bar-inner">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="catSearchInput" class="search-input" placeholder="Search biryani, kebabs, curries..." oninput="handleSearch(this.value)">
+          <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()">✕</button>
+        </div>
+      </div>
+
+      <!-- Chef's Royal Specials Banner -->
+      <div class="specials-banner-wrap">
+        <div class="specials-banner-card" onclick="openItemModal('mutton-dum-biryani')">
+          <img src="assets/banner_specials.webp" alt="Chef's Royal Specials" class="specials-banner-img" onerror="this.src='assets/cat_biryani.webp'">
+          <div class="specials-banner-overlay">
+            <div class="specials-pill">🔥 Chef's Royal Specials —</div>
+            <div class="specials-title">Try Our Signature Mutton Dum Biryani (Tap to View)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Title -->
+      <div class="section-head-bar">
+        <div class="section-title-text">SELECT CATEGORY</div>
+        <div class="section-badge-pill" id="catCountBadge">10 Categories</div>
+      </div>
+
+      <!-- 2-Column Category Grid -->
+      <div class="category-grid-2col" id="categoriesGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Royal Footer (Shake Factory Style) -->
+      <div class="royal-menu-footer">
+        <svg class="footer-crest" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="4 2" />
+          <text x="32" y="48" font-family="'Cinzel', serif" font-weight="900" font-size="30" fill="url(#goldGrad)" text-anchor="middle">S</text>
+          <text x="48" y="50" font-family="'Cinzel', serif" font-weight="900" font-size="30" fill="url(#goldGrad)" text-anchor="middle">B</text>
+        </svg>
+        <div class="footer-brand-title">SHAREEF BHAI</div>
+        <div class="footer-tagline">“Crafted on Slow Dum, Since 1956”</div>
+        <div class="footer-badge-pill">⭐ Heritage Mughlai Excellence</div>
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================================
+         SCREEN 3: CATEGORY DISHES & ITEMS SCREEN (Digital Menu)
+         ====================================================================== -->
+    <div class="screen" id="screen-items">
+      
+      <!-- Sticky Navigation Header & Category Tabs -->
+      <div class="items-nav-sticky-wrap">
+        <header class="app-header">
+          <button class="btn-header-round" onclick="navigateTo('screen-categories')" title="Back to Categories">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="header-center-info">
+            <div class="header-brand-title">SHAREEF BHAI</div>
+            <div class="header-brand-subtitle">ESTD. 1956 • MANGALORE</div>
+          </div>
+          <button class="btn-header-round" onclick="focusSearchInput()" title="Search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
+        </header>
+
+        <!-- Category Filter Chips -->
+        <div class="cat-tabs-scroll-container" id="catTabsBar">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Items Subhead -->
+      <div class="items-subhead-bar">
+        <div class="items-group-title" id="itemsGroupHeading">Dum Biryani</div>
+        <div class="items-count-tag" id="itemsAvailableCount">4 items available</div>
+      </div>
+
+      <!-- Items List -->
+      <div class="items-list-container" id="itemsListWrap">
+        <!-- Injected via JavaScript -->
+      </div>
+
+      <!-- Footer -->
+      <div class="royal-menu-footer">
+        <div class="footer-brand-title">SHAREEF BHAI</div>
+        <div class="footer-tagline">Tap any item card to see detailed ingredients &amp; photos</div>
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================================
+         ITEM DETAIL MODAL (2 Photos + Full Info Card)
+         ====================================================================== -->
+    <div class="modal-backdrop" id="itemDetailModal" onclick="closeModalOnBackdrop(event, 'itemDetailModal')">
+      <div class="modal-sheet" onclick="event.stopPropagation()">
+        
+        <div class="modal-header-actions">
+          <div class="modal-drag-pill"></div>
+          <button class="modal-close-btn" onclick="closeItemModal()">✕</button>
+        </div>
+
+        <div class="modal-image-showcase">
+          <div class="modal-hero-photo-wrap">
+            <img src="" id="modalHeroImg" alt="Dish Presentation" class="modal-hero-photo">
+          </div>
+          <div class="modal-photo-tabs">
+            <button class="modal-photo-tab-btn active" id="btnPhoto1" onclick="switchModalPhoto(1)">Photo 1 • Presentation</button>
+            <button class="modal-photo-tab-btn" id="btnPhoto2" onclick="switchModalPhoto(2)">Photo 2 • Slow Dum Texture</button>
+          </div>
+        </div>
+
+        <div class="modal-content-body">
+          <div class="modal-title-row">
+            <div>
+              <div class="modal-item-title" id="modalItemTitle">Mutton Dum Biryani</div>
+              <div class="modal-badges-row">
+                <span class="diet-icon nonveg" id="modalDietIcon"></span>
+                <span class="spec-pill" id="modalRatingBadge">⭐ 4.9 • Best Seller</span>
+                <span class="spec-pill" id="modalCategoryBadge">Dum Biryani</span>
+              </div>
+            </div>
+            <div class="modal-item-price" id="modalItemPrice">₹290</div>
+          </div>
+
+          <p class="modal-full-desc" id="modalFullDesc">
+            Slow-cooked authentic Mughlai mutton biryani layered with long-grain aged basmati rice, tender hand-cut baby goat meat, saffron milk, desi ghee, and a 24-spice potli masala. Dum-sealed with dough over woodfire and served with burani raita and mirchi ka salan.
+          </p>
+
+          <div class="modal-specs-grid">
+            <div class="spec-item-box">
+              <span class="spec-label">Cooking Tradition</span>
+              <span class="spec-val" id="modalCookingTrad">Woodfire Dum (45 Mins)</span>
+            </div>
+            <div class="spec-item-box">
+              <span class="spec-label">Portion Size</span>
+              <span class="spec-val" id="modalPortionVal">Serves 1-2 (500g Lagan)</span>
+            </div>
+            <div class="spec-item-box">
+              <span class="spec-label">Spice Profile</span>
+              <span class="spec-val" id="modalSpiceLevel">Medium Aromatic 🔥🔥</span>
+            </div>
+            <div class="spec-item-box">
+              <span class="spec-label">Accompaniments</span>
+              <span class="spec-val" id="modalAccompaniments">Raita &amp; Salan Included</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button class="btn-modal-close" onclick="closeItemModal()">
+            <span>Close Details</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div> <!-- /app-viewport -->
+
+  <!-- ==========================================================================
+       MENU DATA & LOGIC
+       ========================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       CATEGORIES (Clean high-res photos, no baked-in text)
+       ------------------------------------------------------------------------ */
+    const categoriesData = [
+      {
+        id: 'dum-biryani',
+        name: 'Dum Biryani',
+        count: '14 Items',
+        subdesc: 'Authentic slow dum biryani',
+        thumb: 'assets/cat_biryani.webp',
+        fallback: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'tandoor-kebabs',
+        name: 'Tandoor & Kebabs',
+        count: '18 Items',
+        subdesc: 'Smokey charred seekh kebabs',
+        thumb: 'assets/cat_kebabs.webp',
+        fallback: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'rich-gravies',
+        name: 'Rich Mughlai Gravies',
+        count: '12 Items',
+        subdesc: 'Mutton rogan josh & butter chicken',
+        thumb: 'assets/cat_gravies.webp',
+        fallback: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'indian-breads',
+        name: 'Fluffy Indian Breads',
+        count: '8 Items',
+        subdesc: 'Tandoori garlic naan & rumali roti',
+        thumb: 'assets/cat_breads.webp',
+        fallback: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'appetizers-starters',
+        name: 'Appetizers & Starters',
+        count: '10 Items',
+        subdesc: 'Chicken 65, crispy starters',
+        thumb: 'assets/cat_starters.webp',
+        fallback: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'aromatic-rice',
+        name: 'Aromatic Rice & Pulao',
+        count: '6 Items',
+        subdesc: 'Fragrant ghee rice & pulao',
+        thumb: 'assets/cat_rice.webp',
+        fallback: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'desserts-sweets',
+        name: 'Desserts & Sweets',
+        count: '6 Items',
+        subdesc: 'Royal Shahi Tukda & Phirni',
+        thumb: 'assets/cat_desserts.webp',
+        fallback: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'beverages-lassi',
+        name: 'Beverages & Lassi',
+        count: '8 Items',
+        subdesc: 'Kesar lassi & fresh lime',
+        thumb: 'assets/cat_beverages.webp',
+        fallback: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'combos-thalis',
+        name: 'Combos & Thalis',
+        count: '5 Items',
+        subdesc: 'Royal feast combo',
+        thumb: 'assets/cat_combos.webp',
+        fallback: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=500&auto=format&fit=crop&q=80'
+      },
+      {
+        id: 'accompaniments',
+        name: 'Accompaniments',
+        count: '4 Items',
+        subdesc: 'Raita, salan & chutney',
+        thumb: 'assets/cat_accompaniments.webp',
+        fallback: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&auto=format&fit=crop&q=80'
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       DISHES DATA (Clean local assets + 2 Photos for Detail Modal)
+       ------------------------------------------------------------------------ */
+    const menuItems = [
+      /* DUM BIRYANI */
+      {
+        id: 'mutton-dum-biryani',
+        category: 'dum-biryani',
+        categoryName: 'Dum Biryani',
+        title: 'Mutton Dum Biryani',
+        price: 290,
+        isVeg: false,
+        rating: '4.9',
+        badge: 'Best Seller',
+        shortDesc: 'Slow-cooked authentic Mughlai mutton biryani with aromatic spices, saffron, served with raita & salan.',
+        fullDesc: 'Slow-cooked authentic Mughlai mutton biryani layered with long-grain aged basmati rice, tender hand-cut baby goat meat, saffron milk, pure desi ghee, and a 24-spice potli masala. Dum-sealed with dough over slow wood embers for 45 minutes.',
+        thumb: 'assets/item_mutton_biryani.webp',
+        img2: 'assets/item_mutton_biryani_2.webp',
+        cooking: 'Woodfire Dum (45 Mins)',
+        portion: 'Serves 1-2 (500g Lagan)',
+        spice: 'Medium Aromatic 🔥🔥'
+      },
+      {
+        id: 'chicken-dum-biryani',
+        category: 'dum-biryani',
+        categoryName: 'Dum Biryani',
+        title: 'Chicken Dum Biryani',
+        price: 240,
+        isVeg: false,
+        rating: '4.8',
+        badge: 'Popular',
+        shortDesc: 'Our signature slow-cooked chicken dum biryani, tender marinated pieces, served with mirchi salan.',
+        fullDesc: 'Farm-fresh chicken cuts marinated overnight in hung curd, browned onions (birista), fresh mint, and royal Mughlai spices. Dum-cooked with fragrant basmati and crowned with roasted cashews.',
+        thumb: 'assets/item_chicken_biryani.webp',
+        img2: 'assets/item_chicken_biryani_2.webp',
+        cooking: 'Slow Dum Pot',
+        portion: 'Serves 1-2 (500g)',
+        spice: 'Medium Spicy 🔥🔥'
+      },
+      {
+        id: 'special-egg-biryani',
+        category: 'dum-biryani',
+        categoryName: 'Dum Biryani',
+        title: 'Special Egg Dum Biryani',
+        price: 190,
+        isVeg: false,
+        rating: '4.7',
+        badge: 'Speciality',
+        shortDesc: 'Traditional spiced dum rice layered with seasoned hard-boiled eggs and caramelized onions.',
+        fullDesc: 'Golden shallow-fried boiled eggs infused with turmeric and red chili, layered inside rich saffron dum rice flavored with kewra water and green cardamom.',
+        thumb: 'assets/item_egg_biryani.webp',
+        img2: 'assets/item_egg_biryani_2.webp',
+        cooking: 'Slow Dum',
+        portion: 'Serves 1 (450g)',
+        spice: 'Mild-Medium 🔥'
+      },
+      {
+        id: 'veg-dum-biryani',
+        category: 'dum-biryani',
+        categoryName: 'Dum Biryani',
+        title: 'Vegetable Dum Biryani',
+        price: 180,
+        isVeg: true,
+        rating: '4.6',
+        badge: 'Pure Veg',
+        shortDesc: 'Fragrant basmati rice dum-cooked with garden fresh vegetables, paneer, and rich Mughlai spices.',
+        fullDesc: 'Handcrafted paneer cubes, tender baby carrots, French beans, cauliflower florets, and green peas simmered in a royal brown onion & cashew paste before dum assembly.',
+        thumb: 'assets/item_veg_biryani.webp',
+        img2: 'assets/item_veg_biryani_2.webp',
+        cooking: 'Clay Handi Dum',
+        portion: 'Serves 1-2 (480g)',
+        spice: 'Medium Aromatic 🔥🔥'
+      },
+
+      /* TANDOOR & KEBABS */
+      {
+        id: 'murgh-seekh-kebab',
+        category: 'tandoor-kebabs',
+        categoryName: 'Tandoor & Kebabs',
+        title: 'Murgh Seekh Kebab (6 Pcs)',
+        price: 230,
+        isVeg: false,
+        rating: '4.9',
+        badge: 'Chef Choice',
+        shortDesc: 'Minced chicken skewers infused with coriander, ginger, royal garam masala, chargrilled on seekhs.',
+        fullDesc: 'Finely minced chicken spiced with mace, roasted cumin, chopped green chilies, and fresh mint, pressed onto steel skewers and smoked over live charcoal in a clay tandoor.',
+        thumb: 'assets/item_seekh_kebab.webp',
+        img2: 'assets/item_seekh_kebab_2.webp',
+        cooking: 'Clay Tandoor',
+        portion: '6 Succulent Pieces',
+        spice: 'Medium Hot 🔥🔥'
+      },
+      {
+        id: 'paneer-tikka-angara',
+        category: 'tandoor-kebabs',
+        categoryName: 'Tandoor & Kebabs',
+        title: 'Paneer Tikka Angara',
+        price: 210,
+        isVeg: true,
+        rating: '4.7',
+        badge: 'Veg Special',
+        shortDesc: 'Chargrilled cottage cheese cubes tossed in spicy tandoori marinade, bell peppers & onions.',
+        fullDesc: 'Fresh Malai paneer steeped in mustard oil, roasted besan, and fiery Kashmiri degi mirch, skewered between crisp bell peppers and charred over coal.',
+        thumb: 'assets/item_veg_biryani_2.webp',
+        img2: 'assets/item_veg_biryani.webp',
+        cooking: 'Coal Charred',
+        portion: '6 Large Cubes',
+        spice: 'Spicy 🔥🔥🔥'
+      },
+
+      /* RICH MUGHLAI GRAVIES */
+      {
+        id: 'murgh-makhani-butter',
+        category: 'rich-gravies',
+        categoryName: 'Rich Mughlai Gravies',
+        title: 'Murgh Makhani (Butter Chicken)',
+        price: 270,
+        isVeg: false,
+        rating: '4.9',
+        badge: 'Most Loved',
+        shortDesc: 'Smokey tandoori chicken tikka pieces in a velvety smooth tomato, cream & butter gravy.',
+        fullDesc: 'Tandoor-roasted boneless chicken tikka simmered in a velvety sauce of San Marzano tomatoes, cashew puree, generous dollops of white butter, and aromatic dried fenugreek (kasuri methi).',
+        thumb: 'assets/item_butter_chicken.webp',
+        img2: 'assets/item_butter_chicken_2.webp',
+        cooking: 'Slow Simmer',
+        portion: 'Serves 1-2 (450g)',
+        spice: 'Mild Creamy & Sweet 🧈'
+      },
+      {
+        id: 'dal-makhani-bhai',
+        category: 'rich-gravies',
+        categoryName: 'Rich Mughlai Gravies',
+        title: 'Shareef Bhai Dal Makhani',
+        price: 200,
+        isVeg: true,
+        rating: '4.8',
+        badge: 'Overnight Simmer',
+        shortDesc: 'Black lentils slow-cooked for 24 hours on tandoor embers with butter and fresh cream.',
+        fullDesc: 'Whole urad lentils and rajma beans simmered uninterrupted over smoldering charcoal embers for a full 24 hours, infused with tomato reductions and finished with hand-churned butter.',
+        thumb: 'assets/cat_accompaniments.webp',
+        img2: 'assets/item_butter_chicken.webp',
+        cooking: '24-Hour Charcoal Dum',
+        portion: 'Serves 1-2 (400g Handi)',
+        spice: 'Mild Buttery 🧈'
+      },
+
+      /* FLUFFY INDIAN BREADS */
+      {
+        id: 'tandoori-garlic-naan',
+        category: 'indian-breads',
+        categoryName: 'Fluffy Indian Breads',
+        title: 'Tandoori Garlic Naan',
+        price: 60,
+        isVeg: true,
+        rating: '4.9',
+        badge: 'Hot Seller',
+        shortDesc: 'Soft leavened refined flour flatbread cooked against clay tandoor walls, brushed with garlic butter.',
+        fullDesc: 'Hand-stretched dough slapped onto screaming hot clay tandoor walls, puffed with blistering airy pockets and glazed with melted garlic butter and fresh coriander.',
+        thumb: 'assets/item_garlic_naan.webp',
+        img2: 'assets/item_garlic_naan_2.webp',
+        cooking: 'Clay Tandoor',
+        portion: '1 Large Cut Naan',
+        spice: 'Garlicky 🧄'
+      },
+
+      /* DESSERTS */
+      {
+        id: 'royal-shahi-tukda',
+        category: 'desserts-sweets',
+        categoryName: 'Desserts & Sweets',
+        title: 'Royal Shahi Tukda',
+        price: 150,
+        isVeg: true,
+        rating: '4.9',
+        badge: 'Royal Favorite',
+        shortDesc: 'Golden ghee-fried bread triangles soaked in saffron syrup, smothered in thick rabdi & nuts.',
+        fullDesc: 'Crisp ghee-toasted bread steeped in fragrant sugar syrup, topped with slow-reduced zafrani rabdi, sliced Iranian pistachios, almonds, and pure silver leaf (vark).',
+        thumb: 'assets/item_shahi_tukda.webp',
+        img2: 'assets/item_shahi_tukda_2.webp',
+        cooking: 'Traditional Halwai',
+        portion: '2 Royal Triangles',
+        spice: 'Sweet Saffron & Cardamom 🍯'
+      },
+
+      /* BEVERAGES */
+      {
+        id: 'kesar-pista-lassi',
+        category: 'beverages-lassi',
+        categoryName: 'Beverages & Lassi',
+        title: 'Royal Kesar Pista Lassi',
+        price: 110,
+        isVeg: true,
+        rating: '4.8',
+        badge: 'Thick & Chilled',
+        shortDesc: 'Thick creamy churned yogurt blended with saffron, pistachio and cardamom.',
+        fullDesc: 'Hand-churned whole milk curd enriched with clotted cream (malai), blended with saffron strands, crushed green cardamom, and garnished with roasted pistachios.',
+        thumb: 'assets/item_kesar_lassi.webp',
+        img2: 'assets/item_kesar_lassi_2.webp',
+        cooking: 'Hand Churned',
+        portion: '350ml Glass',
+        spice: 'Refreshing & Sweet 🥛'
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       STATE
+       ------------------------------------------------------------------------ */
+    const state = {
+      currentScreen: 'screen-hero',
+      currentCategory: 'dum-biryani',
+      activeModalItem: null,
+      activeModalPhotoTab: 1,
+      searchQuery: ''
+    };
+
+    /* ------------------------------------------------------------------------
+       NAVIGATION CONTROLLER
+       ------------------------------------------------------------------------ */
+    function navigateTo(screenId) {
+      if (state.currentScreen === screenId) return;
+
+      const currentEl = document.getElementById(state.currentScreen);
+      const nextEl = document.getElementById(screenId);
+
+      if (currentEl) {
+        currentEl.classList.remove('active');
+        currentEl.classList.add('prev');
+        setTimeout(() => currentEl.classList.remove('prev'), 350);
+      }
+
+      if (nextEl) {
+        nextEl.scrollTop = 0;
+        nextEl.classList.add('active');
+      }
+
+      state.currentScreen = screenId;
+    }
+
+    function openCategoryFromHero(catName) {
+      const match = categoriesData.find(c => c.name.toLowerCase().includes(catName.toLowerCase()));
+      if (match) {
+        selectCategory(match.id);
+      } else {
+        navigateTo('screen-categories');
+      }
+    }
+
+    function selectCategory(catId) {
+      state.currentCategory = catId;
+      renderCatChips();
+      renderItemsList();
+      navigateTo('screen-items');
+    }
+
+    /* ------------------------------------------------------------------------
+       RENDER CATEGORIES
+       ------------------------------------------------------------------------ */
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categoriesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = categoriesData.map(cat => `
+        <div class="category-card" onclick="selectCategory('${cat.id}')">
+          <div class="cat-thumb-box">
+            <img src="${cat.thumb}" alt="${cat.name}" class="cat-thumb-img" onerror="this.src='${cat.fallback}'">
+            <span class="cat-item-count-pill">${cat.count}</span>
+          </div>
+          <div class="cat-info-box">
+            <div class="cat-title">${cat.name}</div>
+            <div class="cat-subdesc">${cat.subdesc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('catCountBadge').textContent = `${categoriesData.length} Categories`;
+    }
+
+    /* ------------------------------------------------------------------------
+       RENDER ITEMS (Pure Digital Menu - No Cart Buttons)
+       ------------------------------------------------------------------------ */
+    function renderCatChips() {
+      const tabsBar = document.getElementById('catTabsBar');
+      if (!tabsBar) return;
+
+      const allOption = { id: 'all', name: 'All Dishes' };
+      const list = [allOption, ...categoriesData];
+
+      tabsBar.innerHTML = list.map(c => `
+        <button class="cat-chip ${state.currentCategory === c.id ? 'active' : ''}" onclick="changeCategoryFilter('${c.id}')">
+          ${c.id === 'dum-biryani' ? '🍗 ' : ''}${c.name}
+        </button>
+      `).join('');
+    }
+
+    function changeCategoryFilter(catId) {
+      state.currentCategory = catId;
+      renderCatChips();
+      renderItemsList();
+    }
+
+    function renderItemsList() {
+      const listWrap = document.getElementById('itemsListWrap');
+      const heading = document.getElementById('itemsGroupHeading');
+      const countTag = document.getElementById('itemsAvailableCount');
+
+      let filtered = menuItems;
+
+      if (state.searchQuery.trim() !== '') {
+        const q = state.searchQuery.toLowerCase();
+        filtered = menuItems.filter(item => 
+          item.title.toLowerCase().includes(q) || 
+          item.shortDesc.toLowerCase().includes(q) ||
+          item.categoryName.toLowerCase().includes(q)
+        );
+        heading.textContent = `Search: "${state.searchQuery}"`;
+      } else if (state.currentCategory !== 'all') {
+        filtered = menuItems.filter(item => item.category === state.currentCategory);
+        const catObj = categoriesData.find(c => c.id === state.currentCategory);
+        heading.textContent = catObj ? catObj.name : 'Mughlai Dishes';
+      } else {
+        heading.textContent = 'All Royal Mughlai Dishes';
+      }
+
+      countTag.textContent = `${filtered.length} items available`;
+
+      if (filtered.length === 0) {
+        listWrap.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: var(--text-muted);">
+            <div style="font-size: 38px; margin-bottom: 10px;">🍲</div>
+            <div style="font-size: 15px; font-weight: 700; color: var(--text-ivory);">No dishes found</div>
+            <div style="font-size: 12px; margin-top: 4px;">Try searching for "biryani", "kebab", or "naan"</div>
+          </div>
+        `;
+        return;
+      }
+
+      listWrap.innerHTML = filtered.map(item => `
+        <div class="item-card" onclick="openItemModal('${item.id}')" title="Tap to view photo and details">
+          <div class="item-thumb-wrap">
+            <img src="${item.thumb}" alt="${item.title}" class="item-thumb-img" onerror="this.src='${item.img2}'">
+          </div>
+
+          <div class="item-details-wrap">
+            <div>
+              <div class="item-top-row">
+                <div class="item-title">${item.title}</div>
+                <span class="diet-icon ${item.isVeg ? 'veg' : 'nonveg'}" title="${item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+              </div>
+              <div class="item-description">${item.shortDesc}</div>
+              <div class="item-rating-row">
+                <span class="rating-star">★</span>
+                <span class="rating-val">${item.rating}</span>
+                <span style="color: var(--text-dim);">•</span>
+                <span class="badge-bestseller">${item.badge}</span>
+              </div>
+            </div>
+
+            <div class="item-price-action-row">
+              <div class="item-price">₹${item.price}</div>
+              <div class="tap-hint-pill">
+                <span>View</span>
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       SEARCH HANDLING
+       ------------------------------------------------------------------------ */
+    function handleSearch(val) {
+      state.searchQuery = val;
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.style.display = val.length > 0 ? 'block' : 'none';
+
+      if (val.trim() !== '') {
+        state.currentCategory = 'all';
+        renderCatChips();
+        renderItemsList();
+        if (state.currentScreen !== 'screen-items') {
+          navigateTo('screen-items');
+        }
+      } else {
+        renderItemsList();
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('catSearchInput');
+      if (input) input.value = '';
+      handleSearch('');
+    }
+
+    function focusSearchInput() {
+      navigateTo('screen-categories');
+      setTimeout(() => {
+        const inp = document.getElementById('catSearchInput');
+        if (inp) inp.focus();
+      }, 300);
+    }
+
+    /* ------------------------------------------------------------------------
+       ITEM DETAIL MODAL (2 Photos + Recipe Notes & Specs)
+       ------------------------------------------------------------------------ */
+    function openItemModal(itemId) {
+      const item = menuItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      state.activeModalItem = item;
+      state.activeModalPhotoTab = 1;
+
+      document.getElementById('modalHeroImg').src = item.thumb;
+      document.getElementById('btnPhoto1').classList.add('active');
+      document.getElementById('btnPhoto2').classList.remove('active');
+
+      document.getElementById('modalItemTitle').textContent = item.title;
+      document.getElementById('modalItemPrice').textContent = `₹${item.price}`;
+      document.getElementById('modalRatingBadge').textContent = `⭐ ${item.rating} • ${item.badge}`;
+      document.getElementById('modalCategoryBadge').textContent = item.categoryName;
+
+      const dietIcon = document.getElementById('modalDietIcon');
+      dietIcon.className = `diet-icon ${item.isVeg ? 'veg' : 'nonveg'}`;
+
+      document.getElementById('modalFullDesc').textContent = item.fullDesc;
+      document.getElementById('modalCookingTrad').textContent = item.cooking || 'Traditional Slow Dum';
+      document.getElementById('modalPortionVal').textContent = item.portion || 'Serves 1-2';
+      document.getElementById('modalSpiceLevel').textContent = item.spice || 'Medium Aromatic 🔥🔥';
+
+      document.getElementById('itemDetailModal').classList.add('open');
+    }
+
+    function switchModalPhoto(tabIdx) {
+      state.activeModalPhotoTab = tabIdx;
+      const item = state.activeModalItem;
+      if (!item) return;
+
+      const btn1 = document.getElementById('btnPhoto1');
+      const btn2 = document.getElementById('btnPhoto2');
+      const heroImg = document.getElementById('modalHeroImg');
+
+      if (tabIdx === 1) {
+        btn1.classList.add('active');
+        btn2.classList.remove('active');
+        heroImg.src = item.thumb;
+      } else {
+        btn2.classList.add('active');
+        btn1.classList.remove('active');
+        heroImg.src = item.img2;
+      }
+    }
+
+    function closeItemModal() {
+      document.getElementById('itemDetailModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, modalId) {
+      if (e.target.id === modalId) {
+        document.getElementById(modalId).classList.remove('open');
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       INITIALIZATION
+       ------------------------------------------------------------------------ */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoriesGrid();
+      renderCatChips();
+      renderItemsList();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const scr = urlParams.get('screen');
+      if (scr) {
+        if (scr === 'modal') {
+          navigateTo('screen-items');
+          setTimeout(() => openItemModal('mutton-dum-biryani'), 200);
+        } else {
+          navigateTo('screen-' + scr);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
